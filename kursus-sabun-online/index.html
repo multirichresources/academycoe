@@ -116,10 +116,6 @@ footer a{color:var(--yellow)}
 
 @media (max-width:600px){.big{font-size:80px}section{padding:48px 18px}.brand{font-size:18px;letter-spacing:1.5px}.nav-cta{padding:9px 10px;font-size:10px;letter-spacing:1px}}
 </style>
-<!--
-  META PIXEL: belum dipasang. Bila sedia, tampal kod base Pixel di sini
-  dan tambah fbq('track','Contact') dalam fungsi track() di bahagian bawah.
--->
 </head>
 <body>
 
@@ -305,10 +301,8 @@ function close(){up.classList.remove('on');document.body.style.overflow='';if(la
 document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
 up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
-/* Klik ke WhatsApp. Bila Meta Pixel dipasang, tambah: fbq('track','Contact',{content_ids:[pkg]}) */
-function track(pkg){ if(typeof window.fbq==='function'){try{fbq('track','Contact',{content_ids:[pkg]});}catch(e){}} }
 document.querySelectorAll('a[data-wa]').forEach(function(a){
-  a.addEventListener('click',function(){track(a.dataset.wa);if(up.classList.contains('on'))setTimeout(close,300);});
+  a.addEventListener('click',function(){if(up.classList.contains('on'))setTimeout(close,300);});
 });
 })();
 </script>
